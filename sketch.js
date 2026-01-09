@@ -25,10 +25,13 @@ var mes2b = fxrandRange(1, 8, 0.5);
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
+  fr = createP("");
+  init();
+}
 
+function init() {
   cols = floor(windowWidth / scl);
   rows = floor(windowHeight / scl);
-  fr = createP("");
   flowfield = new Array(cols * rows);
   for (i = 0; i < 300; i++) {
     particles[i] = new Particle(
@@ -65,6 +68,12 @@ function setup() {
 
   // background(235, 215, 141);
   background(0);
+  indexk = 0;
+}
+
+function mousePressed() {
+  init();
+  loop();
 }
 
 function draw() {
